@@ -1,0 +1,98 @@
+# ============================================================
+# Credit Card Fraud Detection System - Configuration
+# ============================================================
+
+# --- Data Settings ---
+data:
+  raw_path: "data/raw/creditcard.csv"
+  test_size: 0.2
+  random_state: 42
+  target_column: "Class"
+
+# --- Preprocessing ---
+preprocessing:
+  scale_features: ["Amount", "Time"]
+  scaler_type: "standard"  # standard, minmax, robust
+
+# --- Feature Engineering ---
+feature_engineering:
+  time_windows: [1, 6, 24]  # hours
+  rolling_windows: [5, 10, 25]  # number of transactions
+  create_interaction_features: true
+  create_risk_scores: true
+
+# --- Imbalance Handling ---
+imbalance:
+  strategies: ["smote", "undersample", "class_weight"]
+  smote:
+    sampling_strategy: 0.5
+    k_neighbors: 5
+    random_state: 42
+  undersample:
+    sampling_strategy: 0.5
+    random_state: 42
+
+# --- Model Training ---
+training:
+  models:
+    logistic_regression:
+      enabled: true
+      params:
+        C: [0.01, 0.1, 1, 10]
+        penalty: ["l2"]
+        max_iter: 1000
+        solver: "lbfgs"
+    random_forest:
+      enabled: true
+      params:
+        n_estimators: 200
+        max_depth: 15
+        min_samples_split: 5
+        min_samples_leaf: 2
+    xgboost:
+      enabled: true
+      params:
+        n_estimators: 200
+        max_depth: 6
+        learning_rate: 0.1
+        subsample: 0.8
+        colsample_bytree: 0.8
+        eval_metric: "aucpr"
+    lightgbm:
+      enabled: true
+      params:
+        n_estimators: 200
+        num_leaves: 31
+        learning_rate: 0.1
+        feature_fraction: 0.8
+        bagging_fraction: 0.8
+        bagging_freq: 5
+        metric: "auc"
+    isolation_forest:
+      enabled: true
+      params:
+        n_estimators: 200
+        contamination: 0.00173  # approximate fraud ratio
+        random_state: 42
+
+  cross_validation:
+    n_splits: 5
+    shuffle: true
+
+# --- Evaluation ---
+evaluation:
+  metrics: ["precision", "recall", "f1", "roc_auc", "pr_auc"]
+  threshold_optimization: true
+  save_plots: true
+  figures_dir: "reports/figures"
+  metrics_dir: "reports/metrics"
+
+# --- Prediction ---
+prediction:
+  model_dir: "models"
+  default_model: "xgboost"
+  risk_thresholds:
+    low: 0.3
+    medium: 0.6
+    high: 0.85
+    critical: 0.95

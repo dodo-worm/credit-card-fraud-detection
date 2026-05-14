@@ -1,0 +1,46 @@
+# Data
+data/
+*.csv
+
+# Models
+models/*.pkl
+models/*.joblib
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual Environment
+venv/
+env/
+.env/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Reports (keep structure, ignore generated files)
+reports/figures/*.png
+reports/figures/*.jpg
+reports/metrics/*.json
+reports/metrics/*.csv
+
+python311/
+*.exe
+*.zip
+get-pip.py
