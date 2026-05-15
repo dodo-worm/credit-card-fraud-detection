@@ -9,6 +9,11 @@ A **production-grade machine learning system** for detecting fraudulent credit c
 
 ---
 
+## Live Demo
+🚀 Try the deployed fraud detection dashboard here:
+
+https://credit-card-fraud-detection-dodo.streamlit.app/
+
 ## 📋 Table of Contents
 
 - [Project Overview](#-project-overview)
