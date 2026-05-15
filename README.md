@@ -222,6 +222,25 @@ credit card proj/
 
 ---
 
+## Dashboard Preview
+
+### Main Dashboard
+![Dashboard](assets/dashboard.png)
+
+### Fraud Probability Distribution
+![Fraud Probability](assets/fraud-prob-distribution.png)
+
+### Risk Profile Distribution
+![Risk Profile](assets/risk-profile-distribution.png)
+
+### Legitimate Transaction Prediction
+![Legit Transaction](assets/legit-transaction.png)
+
+### Fraudulent Transaction Prediction
+![Fraud Transaction](assets/fraud-transaction.png)
+
+---
+
 ## 📄 License
 
 This project is for educational and portfolio purposes. The dataset is provided by ULB Machine Learning Group under the [Database Contents License (DbCL)](https://opendatacommons.org/licenses/dbcl/1-0/).
